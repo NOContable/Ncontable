@@ -1,4 +1,4 @@
-# NOContable | Soluciones Contables y Educativas
+# Neicy Ortiz | Soluciones Contables y Educativas
 
 Sitio web estático de presentación profesional para Neicy Yuliana Ortiz.
 
@@ -17,5 +17,4 @@ El sitio está preparado para publicarse desde GitHub Pages seleccionando la ram
 - El menú móvil, la guía por necesidades, las preguntas desplegables y las animaciones están en `script.js`.
 - El selector de tema permite alternar entre modo claro y oscuro; recuerda la preferencia en el navegador.
 - El logotipo se encuentra en `assets/logo-no-contable.png`.
-- La formación profesional se presenta sin publicar copias del diploma ni datos de identificación.
-- Los enlaces de WhatsApp usan el número correcto y no muestran el teléfono como texto en la página.
+- La sección de contacto muestra el acceso a WhatsApp y el correo `solucionescontablesyeducativas@gmail.com`; el número de contacto solo se utiliza dentro de los enlaces de WhatsApp.

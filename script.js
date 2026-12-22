@@ -1,7 +1,7 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNavigation = document.querySelector(".site-navigation");
 
-const themeToggle = document.querySelector(".theme-toggle");
+const themeToggles = Array.from(document.querySelectorAll(".theme-toggle"));
 const themePreferenceKey = "nocontable-theme";
 const themeColor = document.querySelector('meta[name="theme-color"]');
 
@@ -30,14 +30,14 @@ const setTheme = (theme) => {
   const isDark = theme === "dark";
   document.documentElement.dataset.theme = isDark ? "dark" : "light";
   if (themeColor) {
-    themeColor.content = isDark ? "#171b18" : "#f8f5ef";
+    themeColor.content = isDark ? "#0B1626" : "#F8FAFC";
   }
-  if (themeToggle) {
-    const label = isDark ? "Cambiar al modo claro" : "Cambiar al modo oscuro";
+  const label = isDark ? "Cambiar al modo claro" : "Cambiar al modo oscuro";
+  themeToggles.forEach((themeToggle) => {
     themeToggle.setAttribute("aria-pressed", String(isDark));
     themeToggle.setAttribute("aria-label", label);
     themeToggle.setAttribute("title", label);
-  }
+  });
 };
 
 const savedTheme = readSavedTheme();
@@ -50,13 +50,13 @@ const initialTheme =
 
 setTheme(initialTheme);
 
-if (themeToggle) {
+themeToggles.forEach((themeToggle) => {
   themeToggle.addEventListener("click", () => {
     const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
     saveTheme(nextTheme);
   });
-}
+});
 
 if (menuToggle && siteNavigation) {
   const closeMenu = () => {
@@ -91,29 +91,97 @@ const guidance = {
     service: "Acompañamiento contable",
     title: "Empecemos por tus cuentas.",
     description:
-      "Podemos identificar qué información quieres organizar y qué te gustaría tener bajo control. Al conversar, revisaremos si el acompañamiento contable se ajusta a tu necesidad.",
+      "Revisaremos cómo llevas tus ingresos, gastos y facturación para proponerte una forma más ordenada de manejarlos. La idea es que tengas claridad sobre tu dinero y puedas decidir con tranquilidad.",
+    points: [
+      "Organización de ingresos y gastos.",
+      "Revisión de facturación y Excel básico.",
+      "Un primer paso concreto para ordenar tus cuentas.",
+    ],
     message: "Quiero organizar mis cuentas y conocer el acompañamiento contable.",
   },
   taxes: {
-    service: "Orientación tributaria",
-    title: "Aclaremos tu duda tributaria.",
+    service: "Trámites DIAN y RUT",
+    title: "Aclaremos tu trámite o duda tributaria.",
     description:
-      "Cuéntame qué tema o responsabilidad te genera inquietud. La orientación y su alcance se revisan de acuerdo con tu situación.",
-    message: "Tengo una duda tributaria y quisiera saber cómo me puedes orientar.",
+      "Cuéntame qué trámite necesitas realizar o qué obligación te genera inquietud. Revisamos tu caso, te explico qué información se necesita y cómo podemos avanzar.",
+    points: [
+      "Orientación sobre trámites DIAN y RUT.",
+      "Revisión de la información que debes tener a mano.",
+      "Acompañamiento para entender cada paso.",
+    ],
+    message: "Tengo una duda o trámite de DIAN/RUT y quisiera saber cómo me puedes orientar.",
   },
   business: {
-    service: "Organización financiera",
-    title: "Démosle orden a tu negocio.",
+    service: "Asesoría para emprendedores",
+    title: "Impulsemos tu negocio.",
     description:
-      "Un buen primer paso es conversar sobre la información que quieres organizar y las decisiones que necesitas tomar.",
-    message: "Quiero organizar mejor la información de mi negocio.",
+      "Si estás empezando o quieres darle orden a tu emprendimiento, conversemos sobre tu manejo financiero, tus herramientas de trabajo y lo que necesitas para tomar mejores decisiones.",
+    points: [
+      "Organización financiera para emprendedores.",
+      "Apoyo con facturación y Excel básico.",
+      "Recomendaciones prácticas según tu etapa.",
+    ],
+    message: "Tengo un emprendimiento y quiero asesoría para organizarlo y hacerlo crecer.",
   },
-  learning: {
-    service: "Asesoría educativa",
-    title: "Aprendamos algo nuevo.",
+  school: {
+    service: "Refuerzo escolar",
+    title: "Acompañamiento para primaria y bachillerato.",
     description:
-      "Cuéntame qué tema quieres aprender o qué pregunta necesitas resolver. Podemos explorar una explicación clara y útil.",
-    message: "Me interesa la asesoría educativa y quisiera consultar un tema.",
+      "Cuéntame qué materia o tema le cuesta más al estudiante y cómo es su ritmo de aprendizaje. Revisamos la necesidad y acordamos un acompañamiento que refuerce su comprensión.",
+    points: [
+      "Refuerzo para estudiantes de primaria y bachillerato.",
+      "Explicaciones adaptadas al ritmo del estudiante.",
+      "Acompañamiento con la guía del docente.",
+    ],
+    message: "Busco refuerzo escolar para un estudiante de primaria o bachillerato.",
+  },
+  homework: {
+    service: "Acompañamiento de tareas",
+    title: "Tareas con más claridad.",
+    description:
+      "Más que resolver la tarea, la idea es acompañar al estudiante para que entienda lo que hace, gane autonomía y entregue sus trabajos con mayor seguridad.",
+    points: [
+      "Orientación durante el desarrollo de tareas.",
+      "Apoyo para comprender, no solo completar.",
+      "Seguimiento cercano al estudiante.",
+    ],
+    message: "Quisiera acompañamiento para las tareas de un estudiante.",
+  },
+  university: {
+    service: "Tutorías contables universitarias",
+    title: "Refuerza tus temas contables.",
+    description:
+      "Si estás en la universidad y necesitas apoyo con contabilidad, finanzas o temas relacionados, cuéntame qué materia y qué contenidos quieres reforzar para orientarte.",
+    points: [
+      "Apoyo con temas contables y financieros.",
+      "Explicaciones claras para nivel universitario.",
+      "Preparación para evaluaciones y trabajos.",
+    ],
+    message: "Necesito tutorías contables universitarias y quisiera contar mi caso.",
+  },
+  writing: {
+    service: "Trabajos escritos y normas APA",
+    title: "Escribe con estructura y normas APA.",
+    description:
+      "Cuéntame qué tipo de trabajo necesitas presentar y en qué punto estás. Te orientaré con la organización del contenido, el formato y las normas de citación.",
+    points: [
+      "Orientación para estructurar trabajos escritos.",
+      "Revisión de formato y citación en normas APA.",
+      "Acompañamiento respetando tu propia autoría.",
+    ],
+    message: "Necesito apoyo con un trabajo escrito y normas APA.",
+  },
+  unsure: {
+    service: "Orientación inicial",
+    title: "Encontrémonos y veamos por dónde empezar.",
+    description:
+      "No necesitas tener todo claro. Cuéntame lo que te preocupa o lo que quieres lograr y, con gusto, revisamos juntos qué servicio o acompañamiento tiene más sentido para ti.",
+    points: [
+      "Conversación inicial sin compromiso.",
+      "Identificación de tu necesidad prioritaria.",
+      "Una ruta clara para dar el siguiente paso.",
+    ],
+    message: "No estoy seguro de qué servicio necesito y quisiera orientación.",
   },
 };
 
@@ -122,7 +190,27 @@ const resultPanel = document.querySelector(".guide-result");
 const resultService = document.querySelector(".result-service");
 const resultTitle = document.querySelector(".result-title");
 const resultDescription = document.querySelector(".result-description");
+const resultPoints = document.querySelector(".result-points");
 const resultAction = document.querySelector(".result-action");
+
+const renderResultPoints = (points) => {
+  if (!resultPoints) {
+    return;
+  }
+  resultPoints.replaceChildren();
+  points.forEach((point) => {
+    const item = document.createElement("li");
+    const icon = document.createElement("span");
+    icon.className = "result-check";
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-10" /></svg>';
+    const label = document.createElement("span");
+    label.textContent = point;
+    item.append(icon, label);
+    resultPoints.append(item);
+  });
+};
 
 if (resultPanel && resultService && resultTitle && resultDescription && resultAction) {
   needButtons.forEach((button) => {
@@ -138,6 +226,7 @@ if (resultPanel && resultService && resultTitle && resultDescription && resultAc
       resultService.textContent = selection.service;
       resultTitle.textContent = selection.title;
       resultDescription.textContent = selection.description;
+      renderResultPoints(selection.points);
       resultAction.href = `https://wa.me/573123265726?text=${encodeURIComponent(`Hola, Neicy. ${selection.message}`)}`;
       resultAction.hidden = false;
       resultPanel.classList.remove("is-updated");
@@ -158,6 +247,22 @@ faqItems.forEach((item) => {
     }
   });
 });
+
+const spotlightTargets = document.querySelectorAll(
+  ".service-card, .need-option, .faq-item, .detail-card, .reason-card",
+);
+if (
+  spotlightTargets.length > 0 &&
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches
+) {
+  spotlightTargets.forEach((target) => {
+    target.addEventListener("pointermove", (event) => {
+      const rect = target.getBoundingClientRect();
+      target.style.setProperty("--mx", `${((event.clientX - rect.left) / rect.width) * 100}%`);
+      target.style.setProperty("--my", `${((event.clientY - rect.top) / rect.height) * 100}%`);
+    });
+  });
+}
 
 const revealTargets = document.querySelectorAll(".reveal");
 if (
@@ -186,16 +291,121 @@ if (
 
 const siteHeader = document.querySelector(".site-header");
 const floatingWhatsapp = document.querySelector(".floating-whatsapp");
-const updatePageChrome = () => {
-  if (siteHeader) {
-    siteHeader.classList.toggle("is-scrolled", window.scrollY > 24);
+const floatingBackToTop = document.querySelector(".floating-back-to-top");
+const navLinks = Array.from(document.querySelectorAll(".site-navigation > a:not(.button)"));
+const navSections = navLinks
+  .map((link) => {
+    const href = link.getAttribute("href");
+    return href && href.startsWith("#") ? document.querySelector(href) : null;
+  })
+  .filter(Boolean);
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const floatingActionsThreshold = 420;
+let activeNavLink = null;
+
+const setActiveNavLink = (activeLink) => {
+  navLinks.forEach((link) => {
+    const isActive = link === activeLink;
+    link.classList.toggle("is-active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+
+  if (!siteNavigation) {
+    return;
   }
-  if (floatingWhatsapp) {
-    floatingWhatsapp.hidden = window.scrollY < 520;
+
+  siteNavigation.classList.toggle("has-active", Boolean(activeLink));
+  if (activeLink) {
+    siteNavigation.style.setProperty("--indicator-x", `${activeLink.offsetLeft}px`);
+    siteNavigation.style.setProperty("--indicator-width", `${activeLink.offsetWidth}px`);
   }
 };
 
-window.addEventListener("scroll", updatePageChrome, { passive: true });
+const updateScrollSpy = () => {
+  const probe = window.scrollY + window.innerHeight * 0.34;
+  let currentSection = null;
+
+  navSections.forEach((section) => {
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    if (sectionTop - 110 <= probe) {
+      currentSection = section;
+    }
+  });
+
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+    currentSection = navSections[navSections.length - 1] || currentSection;
+  }
+
+  const currentLink = currentSection
+    ? navLinks.find((link) => link.getAttribute("href") === `#${currentSection.id}`) || null
+    : null;
+
+  if (currentLink !== activeNavLink) {
+    activeNavLink = currentLink;
+    setActiveNavLink(currentLink);
+  }
+};
+
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    activeNavLink = link;
+    setActiveNavLink(link);
+  });
+});
+
+const updatePageChrome = () => {
+  const scrollTop = Math.max(window.scrollY, 0);
+  const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollableHeight > 0 ? Math.min(Math.max(scrollTop / scrollableHeight, 0), 1) : 0;
+
+  if (siteHeader) {
+    siteHeader.style.setProperty("--scroll-progress", progress.toFixed(4));
+    siteHeader.classList.toggle("is-scrolled", scrollTop > 24);
+  }
+
+  if (floatingBackToTop) {
+    floatingBackToTop.style.setProperty("--scroll-progress", progress.toFixed(4));
+  }
+
+  const showFloatingActions = scrollTop >= floatingActionsThreshold;
+  if (floatingWhatsapp) {
+    floatingWhatsapp.hidden = !showFloatingActions;
+  }
+  if (floatingBackToTop) {
+    floatingBackToTop.hidden = !showFloatingActions;
+  }
+
+  updateScrollSpy();
+};
+
+if (floatingBackToTop) {
+  floatingBackToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reducedMotionQuery.matches ? "auto" : "smooth" });
+  });
+}
+
+let scrollFrame = null;
+const requestPageChromeUpdate = () => {
+  if (scrollFrame !== null) {
+    return;
+  }
+  scrollFrame = window.requestAnimationFrame(() => {
+    scrollFrame = null;
+    updatePageChrome();
+  });
+};
+
+window.addEventListener("scroll", requestPageChromeUpdate, { passive: true });
+window.addEventListener("resize", () => {
+  if (activeNavLink) {
+    setActiveNavLink(activeNavLink);
+  }
+  requestPageChromeUpdate();
+});
 updatePageChrome();
 
 const currentYear = document.querySelector("#current-year");
