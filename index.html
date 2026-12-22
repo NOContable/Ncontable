@@ -7,7 +7,7 @@
       name="description"
       content="Soluciones contables y educativas con asesoría cercana y clara. Conoce los servicios de Neicy Yuliana Ortiz, Contadora Pública."
     >
-    <meta name="theme-color" content="#f8f6f1">
+    <meta name="theme-color" content="#082e26">
     <title>NOContable | Soluciones Contables y Educativas</title>
     <link rel="icon" type="image/png" href="assets/logo-no-contable.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +44,7 @@
         </button>
 
         <nav class="site-navigation" id="site-navigation" aria-label="Navegación principal">
+          <a href="#guia">Encuentra tu ruta</a>
           <a href="#servicios">Servicios</a>
           <a href="#sobre-mi">Sobre mí</a>
           <a href="#contacto">Contacto</a>
@@ -74,7 +75,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >Agenda una conversación <span aria-hidden="true">↗</span></a>
-              <a class="text-link" href="#servicios">Conoce los servicios <span aria-hidden="true">↓</span></a>
+              <a class="text-link" href="#guia">Encuentra tu ruta <span aria-hidden="true">↓</span></a>
             </div>
             <div class="hero-signature">
               <span class="signature-rule"></span>
@@ -101,9 +102,67 @@
         </div>
       </section>
 
+      <section class="guide section-pad" id="guia">
+        <div class="container">
+          <div class="section-heading guide-heading reveal">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> Empieza por lo que te preocupa</p>
+              <h2>¿Qué quieres <em>resolver hoy?</em></h2>
+            </div>
+            <p class="section-intro">
+              Elige una opción y te muestro por dónde podrías empezar. Sin formularios ni
+              compromisos: solo una primera orientación.
+            </p>
+          </div>
+
+          <div class="guide-grid">
+            <div class="need-options" role="group" aria-label="Elige el tema que quieres resolver">
+              <button class="need-option" type="button" data-need="accounts" aria-pressed="false">
+                <span class="need-number">01</span>
+                <span>Quiero ordenar mis cuentas</span>
+                <span class="need-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="need-option" type="button" data-need="taxes" aria-pressed="false">
+                <span class="need-number">02</span>
+                <span>Tengo una duda sobre impuestos</span>
+                <span class="need-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="need-option" type="button" data-need="business" aria-pressed="false">
+                <span class="need-number">03</span>
+                <span>Quiero organizar mejor mi negocio</span>
+                <span class="need-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="need-option" type="button" data-need="learning" aria-pressed="false">
+                <span class="need-number">04</span>
+                <span>Quiero aprender o resolver una inquietud</span>
+                <span class="need-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <aside class="guide-result" aria-live="polite" aria-atomic="true">
+              <span class="result-kicker"><span class="result-dot"></span> Tu punto de partida</span>
+              <span class="result-service">Orientación inicial</span>
+              <h3 class="result-title">Vamos paso a paso.</h3>
+              <p class="result-description">
+                Selecciona el tema que más se acerca a tu situación. Te sugeriré un primer
+                paso para que puedas conversar con más claridad.
+              </p>
+              <a
+                class="button button-light result-action"
+                href="https://wa.me/57312326726"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >Continuar por WhatsApp <span aria-hidden="true">↗</span></a>
+              <span class="result-footnote">La orientación depende de tu caso y de lo que necesites.</span>
+            </aside>
+          </div>
+        </div>
+      </section>
+
       <section class="services section-pad" id="servicios">
         <div class="container">
-          <div class="section-heading">
+          <div class="section-heading reveal">
             <div>
               <p class="eyebrow"><span class="eyebrow-line"></span> Cómo puedo ayudarte</p>
               <h2>Soluciones claras,<br><em>acompañamiento real.</em></h2>
@@ -115,7 +174,7 @@
           </div>
 
           <div class="service-grid">
-            <article class="service-card">
+            <article class="service-card reveal">
               <span class="service-number">01</span>
               <div class="service-icon" aria-hidden="true">
                 <svg viewBox="0 0 48 48" fill="none">
@@ -128,7 +187,7 @@
               <a href="#contacto" class="card-link" aria-label="Consultar sobre acompañamiento contable">Consultar <span aria-hidden="true">↗</span></a>
             </article>
 
-            <article class="service-card">
+            <article class="service-card reveal">
               <span class="service-number">02</span>
               <div class="service-icon" aria-hidden="true">
                 <svg viewBox="0 0 48 48" fill="none">
@@ -140,7 +199,7 @@
               <a href="#contacto" class="card-link" aria-label="Consultar sobre orientación tributaria">Consultar <span aria-hidden="true">↗</span></a>
             </article>
 
-            <article class="service-card">
+            <article class="service-card reveal">
               <span class="service-number">03</span>
               <div class="service-icon" aria-hidden="true">
                 <svg viewBox="0 0 48 48" fill="none">
@@ -153,7 +212,7 @@
               <a href="#contacto" class="card-link" aria-label="Consultar sobre organización financiera">Consultar <span aria-hidden="true">↗</span></a>
             </article>
 
-            <article class="service-card">
+            <article class="service-card reveal">
               <span class="service-number">04</span>
               <div class="service-icon" aria-hidden="true">
                 <svg viewBox="0 0 48 48" fill="none">
@@ -166,13 +225,13 @@
               <a href="#contacto" class="card-link" aria-label="Consultar sobre asesoría educativa">Consultar <span aria-hidden="true">↗</span></a>
             </article>
           </div>
-          <p class="services-note">El alcance de cada servicio se define de acuerdo con tu situación y necesidades.</p>
+          <p class="services-note reveal">El alcance de cada servicio se define de acuerdo con tu situación y necesidades.</p>
         </div>
       </section>
 
       <section class="about section-pad" id="sobre-mi">
         <div class="container about-grid">
-          <div class="about-visual">
+          <div class="about-visual reveal">
             <div class="about-monogram" aria-hidden="true">N<span>O</span></div>
             <div class="about-label">
               <span class="label-dot"></span>
@@ -180,7 +239,7 @@
             </div>
             <span class="about-caption">PERSONAS · NEGOCIOS · APRENDIZAJE</span>
           </div>
-          <div class="about-copy">
+          <div class="about-copy reveal">
             <p class="eyebrow"><span class="eyebrow-line"></span> Un poco sobre mí</p>
             <h2>Los números importan.<br><em>Las personas, también.</em></h2>
             <p>
@@ -197,8 +256,37 @@
         </div>
       </section>
 
+      <section class="faq section-pad" id="preguntas">
+        <div class="container faq-grid">
+          <div class="faq-intro reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Resolvamos tus dudas</p>
+            <h2>Antes de <em>empezar.</em></h2>
+            <p>Explora estas respuestas y, si tu pregunta es distinta, escríbeme directamente.</p>
+            <a class="text-link" href="#contacto">Hacer otra pregunta <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="faq-list reveal">
+            <details class="faq-item">
+              <summary>¿Y si no sé qué servicio necesito?<span aria-hidden="true"></span></summary>
+              <p>Usa la guía de arriba para elegir el tema que más se parece a tu situación. También puedes contarme tu caso por WhatsApp y revisamos por dónde empezar.</p>
+            </details>
+            <details class="faq-item">
+              <summary>¿La asesoría es para personas o negocios?<span aria-hidden="true"></span></summary>
+              <p>Podemos conversar sobre necesidades personales o de tu negocio. El servicio y su alcance se definen según tu situación particular.</p>
+            </details>
+            <details class="faq-item">
+              <summary>¿Qué documentos debo enviar?<span aria-hidden="true"></span></summary>
+              <p>Depende de lo que necesites. Primero conversemos para identificar la información pertinente; evita enviar documentos o datos sensibles antes de recibir orientación.</p>
+            </details>
+            <details class="faq-item">
+              <summary>¿También puedo consultar temas de aprendizaje?<span aria-hidden="true"></span></summary>
+              <p>Sí. NOContable también ofrece asesoría educativa. Cuéntame qué tema quieres aprender o qué inquietud te gustaría resolver.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
       <section class="contact section-pad" id="contacto">
-        <div class="container contact-panel">
+        <div class="container contact-panel reveal">
           <div class="contact-copy">
             <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Un primer paso, sin complicaciones</p>
             <h2>Hablemos de lo que <em>necesitas.</em></h2>
@@ -226,5 +314,20 @@
         <a href="#inicio" class="back-to-top">Volver arriba ↑</a>
       </div>
     </footer>
+    <a
+      class="floating-whatsapp"
+      href="https://wa.me/57312326726?text=Hola%2C%20Neicy.%20Tengo%20una%20pregunta%20sobre%20tus%20servicios."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escribir a Neicy por WhatsApp"
+      hidden
+    >
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z" />
+        <path d="M9 8.5c.4 2.5 2 4.1 4.5 4.7l1-1.2 2 .9c-.2 1.2-1.1 1.8-2.3 1.8-3.6-.2-7.1-3.7-7.2-7.2 0-1.2.6-2.1 1.8-2.3l.9 2L9 8.5Z" />
+      </svg>
+      <span>¿Tienes una pregunta?<strong>Hablemos por WhatsApp</strong></span>
+      <span class="floating-arrow" aria-hidden="true">↗</span>
+    </a>
   </body>
 </html>

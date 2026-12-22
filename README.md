@@ -14,5 +14,5 @@ El sitio está preparado para publicarse desde GitHub Pages seleccionando la ram
 
 - El contenido principal está en `index.html`.
 - Los estilos adaptables están en `styles.css`.
-- El menú móvil está en `script.js`.
+- El menú móvil, la guía por necesidades, las preguntas desplegables y las animaciones están en `script.js`.
 - El logotipo se encuentra en `assets/logo-no-contable.png`.
