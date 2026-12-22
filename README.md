@@ -16,3 +16,4 @@ El sitio está preparado para publicarse desde GitHub Pages seleccionando la ram
 - Los estilos adaptables están en `styles.css`.
 - El menú móvil, la guía por necesidades, las preguntas desplegables y las animaciones están en `script.js`.
 - El logotipo se encuentra en `assets/logo-no-contable.png`.
+- La formación profesional se presenta sin publicar copias del diploma ni datos de identificación.

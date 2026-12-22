@@ -127,15 +127,19 @@ if (
   });
 }
 
+const siteHeader = document.querySelector(".site-header");
 const floatingWhatsapp = document.querySelector(".floating-whatsapp");
-if (floatingWhatsapp) {
-  const updateFloatingContact = () => {
+const updatePageChrome = () => {
+  if (siteHeader) {
+    siteHeader.classList.toggle("is-scrolled", window.scrollY > 24);
+  }
+  if (floatingWhatsapp) {
     floatingWhatsapp.hidden = window.scrollY < 520;
-  };
+  }
+};
 
-  window.addEventListener("scroll", updateFloatingContact, { passive: true });
-  updateFloatingContact();
-}
+window.addEventListener("scroll", updatePageChrome, { passive: true });
+updatePageChrome();
 
 const currentYear = document.querySelector("#current-year");
 if (currentYear) {
