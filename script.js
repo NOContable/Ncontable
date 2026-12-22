@@ -1,6 +1,63 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNavigation = document.querySelector(".site-navigation");
 
+const themeToggle = document.querySelector(".theme-toggle");
+const themePreferenceKey = "nocontable-theme";
+const themeColor = document.querySelector('meta[name="theme-color"]');
+
+const readSavedTheme = () => {
+  try {
+    return window.localStorage.getItem(themePreferenceKey);
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "SecurityError") {
+      return null;
+    }
+    throw error;
+  }
+};
+
+const saveTheme = (theme) => {
+  try {
+    window.localStorage.setItem(themePreferenceKey, theme);
+  } catch (error) {
+    if (!(error instanceof DOMException && error.name === "SecurityError")) {
+      throw error;
+    }
+  }
+};
+
+const setTheme = (theme) => {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  if (themeColor) {
+    themeColor.content = isDark ? "#171b18" : "#f8f5ef";
+  }
+  if (themeToggle) {
+    const label = isDark ? "Cambiar al modo claro" : "Cambiar al modo oscuro";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.setAttribute("title", label);
+  }
+};
+
+const savedTheme = readSavedTheme();
+const initialTheme =
+  savedTheme === "light" || savedTheme === "dark"
+    ? savedTheme
+    : window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+
+setTheme(initialTheme);
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    saveTheme(nextTheme);
+  });
+}
+
 if (menuToggle && siteNavigation) {
   const closeMenu = () => {
     menuToggle.setAttribute("aria-expanded", "false");
@@ -81,7 +138,7 @@ if (resultPanel && resultService && resultTitle && resultDescription && resultAc
       resultService.textContent = selection.service;
       resultTitle.textContent = selection.title;
       resultDescription.textContent = selection.description;
-      resultAction.href = `https://wa.me/57312326726?text=${encodeURIComponent(`Hola, Neicy. ${selection.message}`)}`;
+      resultAction.href = `https://wa.me/573123265726?text=${encodeURIComponent(`Hola, Neicy. ${selection.message}`)}`;
       resultAction.hidden = false;
       resultPanel.classList.remove("is-updated");
       requestAnimationFrame(() => resultPanel.classList.add("is-updated"));
