@@ -3015,6 +3015,8 @@ h2 em {
   .header-inner {
     min-height: 70px;
     gap: 8px;
+    padding: 8px 10px 8px 14px;
+    border-radius: 999px;
   }
 
   .brand {
@@ -3227,6 +3229,7 @@ h2 em {
     min-height: 66px;
     gap: 10px;
     padding: 8px 8px 8px 12px;
+    border-radius: 999px;
   }
 
   .brand {

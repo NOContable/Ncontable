@@ -230,7 +230,16 @@ if (resultPanel && resultService && resultTitle && resultDescription && resultAc
       resultAction.href = `https://wa.me/573123265726?text=${encodeURIComponent(`Hola, Neicy. ${selection.message}`)}`;
       resultAction.hidden = false;
       resultPanel.classList.remove("is-updated");
-      requestAnimationFrame(() => resultPanel.classList.add("is-updated"));
+      requestAnimationFrame(() => {
+        resultPanel.classList.add("is-updated");
+        requestAnimationFrame(() => {
+          const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          resultAction.scrollIntoView({
+            behavior: reduceMotion ? "auto" : "smooth",
+            block: "center",
+          });
+        });
+      });
     });
   });
 }
