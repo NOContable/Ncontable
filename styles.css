@@ -3025,6 +3025,122 @@ h2 em {
   text-decoration-color: currentColor;
 }
 
+.footer-meta button {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--gold-light);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(231, 197, 137, 0.45);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+}
+
+.footer-meta button:hover {
+  color: #ffffff;
+  text-decoration-color: currentColor;
+}
+
+.cookie-banner {
+  position: fixed;
+  z-index: 80;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  max-width: 760px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.cookie-banner-copy strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--heading);
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.cookie-banner-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.cookie-banner-copy a {
+  color: var(--terracotta-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookie-banner-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.cookie-choice {
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.cookie-choice-reject {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--heading);
+}
+
+.cookie-choice-reject:hover {
+  border-color: var(--heading);
+  background: var(--surface-alt);
+}
+
+.cookie-choice-accept {
+  border: 1px solid var(--heading);
+  background: var(--heading);
+  color: #ffffff;
+}
+
+.cookie-choice-accept:hover {
+  border-color: var(--terracotta-deep);
+  background: var(--terracotta-deep);
+}
+
+.cookie-choice:focus-visible,
+.footer-meta button:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 3px;
+}
+
 .legal-page {
   position: relative;
   padding: 150px 0 100px;
@@ -3106,6 +3222,15 @@ h2 em {
 
 .legal-card li::marker {
   color: var(--terracotta);
+}
+
+.legal-card code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--terracotta-soft);
+  color: var(--terracotta-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
 }
 
 .legal-card a,
@@ -4603,5 +4728,24 @@ html[data-theme="dark"] .contact-panel {
 
   .footer-meta {
     justify-content: flex-start;
+  }
+
+  .cookie-banner {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .cookie-banner-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cookie-choice {
+    width: 100%;
   }
 }

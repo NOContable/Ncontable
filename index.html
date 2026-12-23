@@ -41,8 +41,8 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     >
-    <link rel="stylesheet" href="styles.css?v=20261222-13">
-    <script src="script.js?v=20261222-10" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261222-15">
+    <script src="script.js?v=20261222-11" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -775,8 +775,9 @@
             >Escríbeme por WhatsApp <span class="link-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-whatsapp"></use></svg></span></a>
             <a class="contact-email" href="mailto:solucionescontablesyeducativas@gmail.com">solucionescontablesyeducativas@gmail.com</a>
             <p class="contact-privacy-note">
-              Al escribirme por WhatsApp o correo autorizas el tratamiento de tus datos según
-              nuestra <a href="privacidad.html">Política de Privacidad</a>.
+              Al escribirme por WhatsApp o correo autorizas el tratamiento de tus datos para
+              atender tu consulta, según nuestra <a href="privacidad.html">Política de Privacidad</a>.
+              Allí puedes consultar tus derechos y cómo ejercerlos.
             </p>
           </div>
           <span class="contact-watermark" aria-hidden="true">NO</span>
@@ -790,6 +791,7 @@
         <div class="footer-meta">
           <p>© <span id="current-year">2026</span> Neicy Yuliana Ortiz. Todos los derechos reservados.</p>
           <a href="privacidad.html">Política de privacidad</a>
+          <button type="button" data-cookie-preferences>Preferencias de cookies</button>
         </div>
       </div>
     </footer>
@@ -884,5 +886,26 @@
         </svg>
       </button>
     </div>
+
+    <section
+      class="cookie-banner"
+      data-cookie-banner
+      role="region"
+      aria-label="Preferencias de cookies"
+      hidden
+    >
+      <div class="cookie-banner-copy">
+        <strong>Cookies y analítica</strong>
+        <p>
+          Uso Google Analytics solo si lo aceptas para entender cómo se usa el sitio. Si
+          rechazas, no se cargan cookies de medición y puedes navegar con normalidad. Más
+          información en la <a href="privacidad.html">Política de Privacidad</a>.
+        </p>
+      </div>
+      <div class="cookie-banner-actions">
+        <button class="cookie-choice cookie-choice-reject" type="button" data-cookie-reject>Rechazar</button>
+        <button class="cookie-choice cookie-choice-accept" type="button" data-cookie-accept>Aceptar</button>
+      </div>
+    </section>
   </body>
 </html>

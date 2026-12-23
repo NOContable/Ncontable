@@ -495,39 +495,110 @@ if (currentYear) {
   const plausibleMeta = document.querySelector('meta[name="plausible-domain"]');
   const gaMeasurementId = gaMeta?.content.trim() || "";
   const plausibleDomain = plausibleMeta?.content.trim() || "";
+  const analyticsConfigured =
+    /^G-[A-Z0-9]+$/i.test(gaMeasurementId) || Boolean(plausibleDomain);
+  const consentKey = "nocontable-cookie-consent";
+  const cookieBanner = document.querySelector("[data-cookie-banner]");
+  const cookieAccept = document.querySelector("[data-cookie-accept]");
+  const cookieReject = document.querySelector("[data-cookie-reject]");
+  const cookiePreferenceButtons = document.querySelectorAll("[data-cookie-preferences]");
   let analyticsProvider = null;
+  let analyticsLoaded = false;
 
-  if (/^G-[A-Z0-9]+$/i.test(gaMeasurementId)) {
-    window.dataLayer = window.dataLayer || [];
-    window.gtag =
-      window.gtag ||
-      function gtag() {
-        window.dataLayer.push(arguments);
-      };
-    window.gtag("js", new Date());
-    window.gtag("config", gaMeasurementId, { send_page_view: true });
-    const gaScript = document.createElement("script");
-    gaScript.async = true;
-    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`;
-    document.head.append(gaScript);
-    analyticsProvider = "ga4";
-  } else if (plausibleDomain) {
-    window.plausible =
-      window.plausible ||
-      function plausible() {
-        (window.plausible.q = window.plausible.q || []).push(arguments);
-      };
-    const plausibleScript = document.createElement("script");
-    plausibleScript.defer = true;
-    plausibleScript.dataset.domain = plausibleDomain;
-    plausibleScript.src = "https://plausible.io/js/script.js";
-    document.head.append(plausibleScript);
-    analyticsProvider = "plausible";
-  }
-
-  if (!analyticsProvider) {
+  if (!analyticsConfigured) {
+    cookiePreferenceButtons.forEach((button) => {
+      button.hidden = true;
+    });
     return;
   }
+
+  const readCookieConsent = () => {
+    try {
+      return window.localStorage.getItem(consentKey);
+    } catch (error) {
+      return null;
+    }
+  };
+
+  const saveCookieConsent = (value) => {
+    try {
+      window.localStorage.setItem(consentKey, value);
+    } catch (error) {
+      // Si el navegador bloquea el almacenamiento, la elección solo dura esta visita.
+    }
+  };
+
+  const setCookieBannerVisible = (visible) => {
+    if (cookieBanner) {
+      cookieBanner.hidden = !visible;
+    }
+  };
+
+  const loadAnalytics = () => {
+    if (analyticsLoaded) {
+      return;
+    }
+
+    if (/^G-[A-Z0-9]+$/i.test(gaMeasurementId)) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag =
+        window.gtag ||
+        function gtag() {
+          window.dataLayer.push(arguments);
+        };
+      window.gtag("js", new Date());
+      window.gtag("config", gaMeasurementId, { send_page_view: true });
+      const gaScript = document.createElement("script");
+      gaScript.async = true;
+      gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`;
+      document.head.append(gaScript);
+      analyticsProvider = "ga4";
+    } else if (plausibleDomain) {
+      window.plausible =
+        window.plausible ||
+        function plausible() {
+          (window.plausible.q = window.plausible.q || []).push(arguments);
+        };
+      const plausibleScript = document.createElement("script");
+      plausibleScript.defer = true;
+      plausibleScript.dataset.domain = plausibleDomain;
+      plausibleScript.src = "https://plausible.io/js/script.js";
+      document.head.append(plausibleScript);
+      analyticsProvider = "plausible";
+    }
+
+    if (analyticsProvider) {
+      analyticsLoaded = true;
+    }
+  };
+
+  const applyCookieConsent = (value) => {
+    saveCookieConsent(value);
+    setCookieBannerVisible(false);
+
+    if (value === "accepted") {
+      loadAnalytics();
+    } else if (analyticsLoaded) {
+      // Si ya se había cargado GA4, recargamos para dejar de medir en esta visita.
+      window.location.reload();
+    }
+  };
+
+  const storedConsent = readCookieConsent();
+  if (storedConsent === "accepted") {
+    loadAnalytics();
+  } else if (storedConsent !== "rejected") {
+    setCookieBannerVisible(true);
+  }
+
+  cookieAccept?.addEventListener("click", () => applyCookieConsent("accepted"));
+  cookieReject?.addEventListener("click", () => applyCookieConsent("rejected"));
+  cookiePreferenceButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      setCookieBannerVisible(true);
+      cookieReject?.focus();
+    });
+  });
 
   const trackContactClick = (name, params) => {
     if (analyticsProvider === "ga4" && typeof window.gtag === "function") {
