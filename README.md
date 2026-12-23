@@ -20,6 +20,8 @@ El sitio está preparado para publicarse desde GitHub Pages seleccionando la ram
 - La imagen para compartir en WhatsApp y redes es `assets/og-neicy-ortiz.jpg` (1200 × 630).
 - El botón «Mis logros» abre los diplomas protegidos de UNIMINUTO y SENA, guardados en `assets/`.
 - La sección de contacto muestra el acceso a WhatsApp y el correo `solucionescontablesyeducativas@gmail.com`; el número de contacto solo se utiliza dentro de los enlaces de WhatsApp.
+- El formulario de contacto prepara un mensaje de WhatsApp en el navegador y no guarda la consulta en el sitio. Los detalles escritos no se incluyen en eventos de analítica; el visitante revisa el mensaje en WhatsApp antes de decidir si lo envía.
+- Cada servicio incluye información sobre su alcance inicial y cómo prepararse para la consulta. El valor se acuerda antes de empezar, de acuerdo con el alcance y la complejidad.
 - La política de privacidad y tratamiento de datos está en `privacidad.html` y se enlaza desde el contacto y el pie de página. Conviene revisarla con un asesor legal y actualizar la fecha cuando cambie.
 
 ## SEO y URL base
@@ -34,6 +36,6 @@ Para Google Search Console, verifica la propiedad con el archivo `google379fa6fa
 
 ## Analítica de clics
 
-Google Analytics 4 está activo mediante el ID de medición configurado en `<meta name="ga-measurement-id">` en `index.html` y `privacidad.html`. El código registra visitas y clics de contacto. Plausible permanece desactivado; no configures ambos proveedores a la vez.
+Google Analytics 4 se carga solo después de aceptar el consentimiento mediante el ID de medición configurado en `<meta name="ga-measurement-id">` en `index.html` y `privacidad.html`. El código registra visitas y clics de contacto. Plausible permanece desactivado; no configures ambos proveedores a la vez.
 
-Eventos registrados: `whatsapp_click` y `email_click`. Incluyen `link_context`, `service` (cuando el enlace está dentro de una tarjeta de servicio), `guide_need` (si viene de la guía) y `link_text`. En GA4 puedes marcar `whatsapp_click` como evento clave para ver conversiones. No instales además una etiqueta GA4 dentro de Google Tag Manager sin desactivar la medición directa, para evitar eventos duplicados.
+Eventos registrados: `whatsapp_click` y `email_click`. Incluyen `link_context`, `service` (cuando aplica), `guide_need` (si viene de la guía) y `link_text`; no incluyen el texto del mensaje ni los detalles escritos en el formulario. En GA4 puedes marcar `whatsapp_click` como evento clave para ver conversiones. No instales además una etiqueta GA4 dentro de Google Tag Manager sin desactivar la medición directa, para evitar eventos duplicados.

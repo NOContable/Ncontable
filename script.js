@@ -516,7 +516,10 @@ if (currentYear) {
     try {
       return window.localStorage.getItem(consentKey);
     } catch (error) {
-      return null;
+      if (error instanceof DOMException && error.name === "SecurityError") {
+        return null;
+      }
+      throw error;
     }
   };
 
@@ -524,7 +527,9 @@ if (currentYear) {
     try {
       window.localStorage.setItem(consentKey, value);
     } catch (error) {
-      // Si el navegador bloquea el almacenamiento, la elección solo dura esta visita.
+      if (!(error instanceof DOMException && error.name === "SecurityError")) {
+        throw error;
+      }
     }
   };
 
@@ -532,6 +537,17 @@ if (currentYear) {
     if (cookieBanner) {
       cookieBanner.hidden = !visible;
     }
+  };
+
+  const clearAnalyticsCookies = () => {
+    const analyticsCookieNames = document.cookie
+      .split(";")
+      .map((cookie) => cookie.trim().split("=")[0])
+      .filter((name) => /^_ga(?:_|$)|^_gid$|^_gat/.test(name));
+
+    analyticsCookieNames.forEach((name) => {
+      document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax`;
+    });
   };
 
   const loadAnalytics = () => {
@@ -578,17 +594,22 @@ if (currentYear) {
 
     if (value === "accepted") {
       loadAnalytics();
-    } else if (analyticsLoaded) {
-      // Si ya se había cargado GA4, recargamos para dejar de medir en esta visita.
-      window.location.reload();
+    } else {
+      clearAnalyticsCookies();
+      if (analyticsLoaded) {
+        window.location.reload();
+      }
     }
   };
 
   const storedConsent = readCookieConsent();
   if (storedConsent === "accepted") {
     loadAnalytics();
-  } else if (storedConsent !== "rejected") {
-    setCookieBannerVisible(true);
+  } else {
+    clearAnalyticsCookies();
+    if (storedConsent !== "rejected") {
+      setCookieBannerVisible(true);
+    }
   }
 
   cookieAccept?.addEventListener("click", () => applyCookieConsent("accepted"));
@@ -599,6 +620,45 @@ if (currentYear) {
       cookieReject?.focus();
     });
   });
+
+  const contactRequestForm = document.querySelector("#contact-request-form");
+  const contactRequestResult = document.querySelector("#contact-request-result");
+  const contactRequestLink = document.querySelector("#contact-request-link");
+  if (
+    contactRequestForm instanceof HTMLFormElement &&
+    contactRequestResult instanceof HTMLElement &&
+    contactRequestLink instanceof HTMLAnchorElement
+  ) {
+    const clearPreparedMessage = () => {
+      contactRequestResult.hidden = true;
+      contactRequestLink.hidden = true;
+      contactRequestLink.removeAttribute("href");
+      delete contactRequestLink.dataset.service;
+    };
+
+    contactRequestForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(contactRequestForm);
+      const service = String(formData.get("service") || "");
+      const preferredTime = String(formData.get("preferred-time") || "");
+      const details = String(formData.get("details") || "").trim();
+      const message = [
+        "Hola, Neicy. Quisiera solicitar información.",
+        `Servicio: ${service}`,
+        `Horario preferido: ${preferredTime}`,
+        ...(details ? [`Consulta: ${details}`] : []),
+      ].join("\n");
+
+      contactRequestLink.href = `https://wa.me/573123265726?text=${encodeURIComponent(message)}`;
+      contactRequestLink.dataset.service = service;
+      contactRequestLink.hidden = false;
+      contactRequestResult.hidden = false;
+      contactRequestLink.focus();
+    });
+
+    contactRequestForm.addEventListener("input", clearPreparedMessage);
+    contactRequestForm.addEventListener("change", clearPreparedMessage);
+  }
 
   const trackContactClick = (name, params) => {
     if (analyticsProvider === "ga4" && typeof window.gtag === "function") {
@@ -630,34 +690,27 @@ if (currentYear) {
       return;
     }
 
+    const isPrivateMessage = link.hasAttribute("data-private-message");
     const contextNode = link.closest("section, dialog, footer, header");
     const floatingNode = link.closest(".floating-actions");
     const context = contextNode?.id || (floatingNode ? "floating" : "general");
     const serviceNode = link.closest("[data-service], .service-card, .detail-card");
     const service =
-      serviceNode?.dataset.service || serviceNode?.querySelector("h3")?.textContent.trim() || "";
+      link.dataset.service ||
+      serviceNode?.dataset.service ||
+      serviceNode?.querySelector("h3")?.textContent.trim() ||
+      "";
     const selectedNeed = document.querySelector('.need-option[aria-pressed="true"]');
     const params = {
-      link_url: absoluteHref,
+      link_url: isWhatsApp ? "https://wa.me/" : absoluteHref,
       link_text: (link.textContent || "").replace(/\s+/g, " ").trim().slice(0, 100),
       link_context: context,
     };
     if (service) {
       params.service = service.slice(0, 100);
     }
-    if (isWhatsApp && selectedNeed?.dataset.need) {
+    if (isWhatsApp && !isPrivateMessage && selectedNeed?.dataset.need) {
       params.guide_need = selectedNeed.dataset.need;
-    }
-    if (isWhatsApp) {
-      try {
-        const waUrl = new URL(absoluteHref, window.location.href);
-        const message = waUrl.searchParams.get("text") || "";
-        if (message) {
-          params.message_preview = message.replace(/\s+/g, " ").trim().slice(0, 120);
-        }
-      } catch (error) {
-        // Ignore malformed URLs and keep the base event parameters.
-      }
     }
     trackContactClick(isWhatsApp ? "whatsapp_click" : "email_click", params);
   });
