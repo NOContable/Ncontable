@@ -94,6 +94,38 @@ if (achievementsDialog && achievementsTrigger && achievementsClose) {
   });
 }
 
+const protectedImageSelector = "img, .achievement-document-image, .about-visual, .brand, .logo-frame";
+
+document.addEventListener("contextmenu", (event) => {
+  if (event.target instanceof Element && event.target.closest(protectedImageSelector)) {
+    event.preventDefault();
+  }
+});
+
+document.addEventListener("dragstart", (event) => {
+  if (event.target instanceof Element && event.target.closest(protectedImageSelector)) {
+    event.preventDefault();
+  }
+});
+
+document.addEventListener("selectstart", (event) => {
+  if (event.target instanceof Element && event.target.closest(".achievement-document-image, .about-visual")) {
+    event.preventDefault();
+  }
+});
+
+document.addEventListener("copy", (event) => {
+  if (event.target instanceof Element && event.target.closest(".achievement-document-image, .about-visual")) {
+    event.preventDefault();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+    event.preventDefault();
+  }
+});
+
 if (menuToggle && siteNavigation) {
   const closeMenu = () => {
     menuToggle.setAttribute("aria-expanded", "false");
@@ -457,3 +489,105 @@ const currentYear = document.querySelector("#current-year");
 if (currentYear) {
   currentYear.textContent = String(new Date().getFullYear());
 }
+
+(() => {
+  const gaMeta = document.querySelector('meta[name="ga-measurement-id"]');
+  const plausibleMeta = document.querySelector('meta[name="plausible-domain"]');
+  const gaMeasurementId = gaMeta?.content.trim() || "";
+  const plausibleDomain = plausibleMeta?.content.trim() || "";
+  let analyticsProvider = null;
+
+  if (/^G-[A-Z0-9]+$/i.test(gaMeasurementId)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag =
+      window.gtag ||
+      function gtag() {
+        window.dataLayer.push(arguments);
+      };
+    window.gtag("js", new Date());
+    window.gtag("config", gaMeasurementId, { send_page_view: true });
+    const gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`;
+    document.head.append(gaScript);
+    analyticsProvider = "ga4";
+  } else if (plausibleDomain) {
+    window.plausible =
+      window.plausible ||
+      function plausible() {
+        (window.plausible.q = window.plausible.q || []).push(arguments);
+      };
+    const plausibleScript = document.createElement("script");
+    plausibleScript.defer = true;
+    plausibleScript.dataset.domain = plausibleDomain;
+    plausibleScript.src = "https://plausible.io/js/script.js";
+    document.head.append(plausibleScript);
+    analyticsProvider = "plausible";
+  }
+
+  if (!analyticsProvider) {
+    return;
+  }
+
+  const trackContactClick = (name, params) => {
+    if (analyticsProvider === "ga4" && typeof window.gtag === "function") {
+      window.gtag("event", name, params);
+    } else if (analyticsProvider === "plausible" && typeof window.plausible === "function") {
+      const props = {};
+      Object.entries(params).forEach(([key, value]) => {
+        if (["string", "number", "boolean"].includes(typeof value)) {
+          props[key] = String(value);
+        }
+      });
+      window.plausible(name, { props });
+    }
+  };
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) {
+      return;
+    }
+    const link = event.target.closest("a[href]");
+    if (!link) {
+      return;
+    }
+    const rawHref = link.getAttribute("href") || "";
+    const absoluteHref = link.href || rawHref;
+    const isWhatsApp = /wa\.me|api\.whatsapp\.com/i.test(absoluteHref);
+    const isEmail = /^mailto:/i.test(rawHref);
+    if (!isWhatsApp && !isEmail) {
+      return;
+    }
+
+    const contextNode = link.closest("section, dialog, footer, header");
+    const floatingNode = link.closest(".floating-actions");
+    const context = contextNode?.id || (floatingNode ? "floating" : "general");
+    const serviceNode = link.closest("[data-service], .service-card, .detail-card");
+    const service =
+      serviceNode?.dataset.service || serviceNode?.querySelector("h3")?.textContent.trim() || "";
+    const selectedNeed = document.querySelector('.need-option[aria-pressed="true"]');
+    const params = {
+      link_url: absoluteHref,
+      link_text: (link.textContent || "").replace(/\s+/g, " ").trim().slice(0, 100),
+      link_context: context,
+    };
+    if (service) {
+      params.service = service.slice(0, 100);
+    }
+    if (isWhatsApp && selectedNeed?.dataset.need) {
+      params.guide_need = selectedNeed.dataset.need;
+    }
+    if (isWhatsApp) {
+      try {
+        const waUrl = new URL(absoluteHref, window.location.href);
+        const message = waUrl.searchParams.get("text") || "";
+        if (message) {
+          params.message_preview = message.replace(/\s+/g, " ").trim().slice(0, 120);
+        }
+      } catch (error) {
+        // Ignore malformed URLs and keep the base event parameters.
+      }
+    }
+    trackContactClick(isWhatsApp ? "whatsapp_click" : "email_click", params);
+  });
+})();
