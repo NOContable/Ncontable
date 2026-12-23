@@ -58,6 +58,42 @@ themeToggles.forEach((themeToggle) => {
   });
 });
 
+const achievementsDialog = document.querySelector(".achievements-dialog");
+const achievementsTrigger = document.querySelector(".button-achievements");
+const achievementsClose = document.querySelector(".achievements-dialog-close");
+
+if (achievementsDialog && achievementsTrigger && achievementsClose) {
+  const closeAchievementsDialog = () => {
+    if (!achievementsDialog.open) {
+      return;
+    }
+    achievementsDialog.close();
+    achievementsTrigger.focus();
+  };
+
+  achievementsTrigger.addEventListener("click", () => {
+    achievementsDialog.showModal();
+    achievementsClose.focus();
+  });
+
+  achievementsClose.addEventListener("click", () => {
+    closeAchievementsDialog();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && achievementsDialog.open) {
+      event.preventDefault();
+      closeAchievementsDialog();
+    }
+  });
+
+  achievementsDialog.addEventListener("click", (event) => {
+    if (event.target === achievementsDialog) {
+      closeAchievementsDialog();
+    }
+  });
+}
+
 if (menuToggle && siteNavigation) {
   const closeMenu = () => {
     menuToggle.setAttribute("aria-expanded", "false");

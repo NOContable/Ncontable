@@ -109,6 +109,21 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >Agenda una conversación <span aria-hidden="true">↗</span></a>
+              <button
+                class="button button-achievements"
+                type="button"
+                aria-haspopup="dialog"
+                aria-controls="achievements-dialog"
+              >
+                <span class="achievement-button-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M8 21h8m-4-4v4m-5-17h10v5a5 5 0 0 1-10 0V4Z" />
+                    <path d="M7 7H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4M12 7l.8 1.6 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3L12 7Z" />
+                  </svg>
+                </span>
+                Mis logros
+                <span aria-hidden="true">↗</span>
+              </button>
               <a class="button button-ghost" href="#guia">Encuentra tu ruta <span aria-hidden="true">↓</span></a>
             </div>
             <div class="hero-signature">
@@ -555,6 +570,68 @@
         <p>© <span id="current-year">2026</span> Neicy Yuliana Ortiz. Todos los derechos reservados.</p>
       </div>
     </footer>
+    <dialog
+      class="achievements-dialog"
+      id="achievements-dialog"
+      aria-labelledby="achievements-title"
+      aria-describedby="achievements-description"
+    >
+      <div class="achievements-dialog-content">
+        <div class="achievements-dialog-header">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Formación y trayectoria</p>
+            <h2 id="achievements-title">Mis logros</h2>
+            <p id="achievements-description">Una muestra de mi formación profesional y técnica.</p>
+          </div>
+          <button class="achievements-dialog-close" type="button" aria-label="Cerrar mis logros">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="achievement-gallery">
+          <figure class="achievement-document">
+            <div class="achievement-document-image">
+              <img
+                src="assets/diploma-neicy-protegido.png"
+                alt="Diploma protegido que acredita el título de Contadora Pública de Neicy Yuliana Ortiz Vega en UNIMINUTO."
+                width="930"
+                height="768"
+                loading="lazy"
+              >
+            </div>
+            <figcaption>
+              <span class="achievement-document-kicker">Título profesional</span>
+              <strong>Contadora Pública</strong>
+              <span>Corporación Universitaria Minuto de Dios · UNIMINUTO</span>
+            </figcaption>
+          </figure>
+          <figure class="achievement-document">
+            <div class="achievement-document-image">
+              <img
+                src="assets/diploma-sena-neicy.png"
+                alt="Certificado protegido del SENA en Contabilización de Operaciones Comerciales y Financieras."
+                width="505"
+                height="782"
+                loading="lazy"
+              >
+            </div>
+            <figcaption>
+              <span class="achievement-document-kicker">Formación técnica · SENA</span>
+              <strong>Contabilización de Operaciones Comerciales y Financieras</strong>
+              <span>Certificado compartido en versión protegida</span>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="achievement-privacy-note">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3 5 6v5c0 4.5 2.9 8 7 10 4.1-2 7-5.5 7-10V6l-7-3Z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          Documentos compartidos en versión protegida; los datos sensibles se mantienen ocultos.
+        </p>
+      </div>
+    </dialog>
     <div class="floating-actions">
       <a
         class="floating-whatsapp"
