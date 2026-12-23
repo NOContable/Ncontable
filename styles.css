@@ -3125,14 +3125,23 @@ h2 em {
 }
 
 .cookie-choice-accept {
-  border: 1px solid var(--heading);
-  background: var(--heading);
+  border: 1px solid var(--cta);
+  background: var(--cta);
   color: #ffffff;
 }
 
 .cookie-choice-accept:hover {
-  border-color: var(--terracotta-deep);
-  background: var(--terracotta-deep);
+  border-color: var(--cta-hover);
+  background: var(--cta-hover);
+}
+
+html[data-theme="dark"] .cookie-choice-accept {
+  color: #0b1626;
+}
+
+html[data-theme="dark"] .cookie-choice-accept:hover {
+  border-color: #e08a55;
+  background: #e08a55;
 }
 
 .cookie-choice:focus-visible,
